@@ -35,22 +35,17 @@ public class MondayException : Exception {
             var lineData = new List<string>();
 
             if (ErrorData?.Path?.Count > 0)
-                lineData.Add($"Path: {string.Join(".", ErrorData.Path.Select(p => p.ToString()))}");
-            if (ErrorData?.Extensions != null)
-                foreach (var extension in ErrorData.Extensions) {
-                    if (extension.Value is IDictionary<string, object> valDict)
-                        lineData.Add($"Extension: {extension.Key}: {string.Join(";", valDict.Select(kv => $"{kv.Key}:{kv.Value}"))}");
-                    else
-                        lineData.Add($"Extension: {extension.Key}: {extension.Value}");
-                }
+                lineData.Add("Path: " + string.Join(".", ErrorData.Path.Select(p => p.ToString())));
+            if (ErrorData?.Extensions != null) // each extension value can be any type - Serialize so don't have to loop Dictionary<string, object> and List<object> checks
+                lineData.Add("Extensions: " + Newtonsoft.Json.JsonConvert.SerializeObject(ErrorData.Extensions));
             if (MondayApiError?.ErrorCode != null)
-                lineData.Add($"Error Code: {MondayApiError.ErrorCode}");
+                lineData.Add("Error Code: " + MondayApiError.ErrorCode);
             if (MondayApiError?.StatusCode != null)
-                lineData.Add($"Status Code: {MondayApiError.StatusCode}");
+                lineData.Add("Status Code: " + MondayApiError.StatusCode);
             if (MondayApiError?.ErrorMessage != null)
-                lineData.Add($"Error Message: {MondayApiError.ErrorMessage}");
+                lineData.Add("Error Message: " + MondayApiError.ErrorMessage);
             if (MondayApiError?.Errors != null && MondayApiError.Errors.Length > 1)
-                lineData.Add($"Errors: {string.Join("; ", MondayApiError.Errors.Skip(1))}");
+                lineData.Add("Errors: " + string.Join("; ", MondayApiError.Errors.Skip(1)));
 
             if (lineData.Count > 0)
                 sb.AppendLine(string.Join(", ", lineData));
