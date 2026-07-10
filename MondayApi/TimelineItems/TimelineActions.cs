@@ -46,7 +46,7 @@ public class TimelineItemActions : ITimelineItemActions {
         string? title = null, string? customActivityID = null, TimelineItemTimeRange? timeRange = null
     ) {
         var mutation = new MutationQueryBuilder().WithCreateTimelineItem(
-            new TimelineItemQueryBuilder().WithAllScalarFields(),
+            new TimelineItemQueryBuilder().WithAllScalarFields().ExceptCreatedAt(),
             itemID: itemID,
             title: title ?? "",
             timestamp: createdAt,
