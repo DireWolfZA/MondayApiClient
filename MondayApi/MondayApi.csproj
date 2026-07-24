@@ -9,7 +9,7 @@
   <PropertyGroup>
     <PackageId>DireWolf.MondayApi</PackageId>
     <Title>Monday API Client</Title>
-    <Description>A C# wrapper for the Monday.com API</Description>
+    <Description>API Client for the Monday.com v2 GraphQL API</Description>
     <Authors>Dire Wolf</Authors>
     <PackageIcon>logo.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
