@@ -33,5 +33,8 @@ namespace MondayApi.Schema {
         [JsonProperty("updated_at")]
         public DateTimeOffset? UpdatedAt { get; set; }
         public string? URL { get; set; }
+
+        [JsonExtensionData]
+        public Dictionary<string, object>? Aliases { get; set; }
     }
 }

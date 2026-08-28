@@ -53,7 +53,7 @@ public class MondayException : Exception {
             if (str.Length > 1)
                 sb.Append(str[1]);
             else // remove trailing newline if we don't append base last line of text
-                sb.Remove(sb.Length - 1, 1);
+                sb.Remove(sb.Length - Environment.NewLine.Length, Environment.NewLine.Length);
             return sb.ToString();
         } else {
             return base.ToString();
